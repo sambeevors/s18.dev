@@ -158,8 +158,8 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
   );
 
   return (
-    <form onSubmit={handleSubmit} className="border-t border-foreground p-4">
-      <div className="flex items-center gap-2 font-mono text-sm">
+    <form onSubmit={handleSubmit} className="border-t border-foreground p-4 transition-colors focus-within:bg-foreground/20">
+      <div className="flex items-center gap-2 font-mono text-base sm:text-sm">
         <span className="text-code-yellow">$</span>
         <div className="relative flex-1">
           <input
@@ -171,7 +171,7 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
               setHistoryIndex(-1);
             }}
             onKeyDown={handleKeyDown}
-            className="w-full bg-transparent outline-none"
+            className="w-full bg-transparent outline-none focus-visible:outline-none! placeholder:text-muted-foreground"
             placeholder="Type a command..."
             autoComplete="off"
             autoCapitalize="off"

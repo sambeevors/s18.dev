@@ -13,7 +13,7 @@ export function TerminalOutput() {
   }, [history]);
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 font-mono text-sm">
+    <div className="flex-1 overflow-y-auto p-4 font-mono text-base sm:text-sm">
       <div className="mb-4 text-muted-foreground">
         <div>Welcome to s18.dev terminal v1.0</div>
         <div>Type &apos;help&apos; for available commands.</div>

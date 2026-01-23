@@ -6,6 +6,7 @@ import { CldImage } from "next-cloudinary";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect } from "react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { useVisualViewport } from "@/hooks/useVisualViewport";
 import { currentDirectoryAtom, terminalHistoryAtom, terminalOpenAtom } from "./atoms";
 import { TerminalInput } from "./TerminalInput";
 import { TerminalOutput } from "./TerminalOutput";
@@ -94,6 +95,7 @@ export function MobileTerminal({ theme, setTheme }: TerminalProps) {
   const [isOpen, setIsOpen] = useAtom(terminalOpenAtom);
   const setCurrentDirectory = useSetAtom(currentDirectoryAtom);
   const pathname = usePathname();
+  const viewportHeight = useVisualViewport();
 
   // Sync current directory with pathname
   useEffect(() => {
@@ -150,6 +152,7 @@ export function MobileTerminal({ theme, setTheme }: TerminalProps) {
           side="right"
           showClose={false}
           className="flex w-full flex-col p-0 sm:max-w-xl"
+          style={viewportHeight ? { height: viewportHeight } : undefined}
         >
           <SheetTitle className="sr-only">Terminal</SheetTitle>
           <TerminalHeader onClose={() => handleOpenChange(false)} />
