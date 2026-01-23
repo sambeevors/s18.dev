@@ -182,13 +182,13 @@ export const infoCommands: Record<string, Command> = {
             github.com/sambeevors
           </a>
           <a
-            href="https://linkedin.com/in/sambeevors"
+            href="https://www.linkedin.com/in/sam-beevors-673a5b126/"
             target="_blank"
             rel="noopener noreferrer"
             className="block hover:text-code-yellow"
           >
             <span className="text-muted-foreground">linkedin:</span>{" "}
-            linkedin.com/in/sambeevors
+            linkedin.com/in/sam-beevors
           </a>
         </div>
       </div>
