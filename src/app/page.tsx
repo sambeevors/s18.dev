@@ -50,7 +50,7 @@ export default function Home() {
           </h1>
 
           {/* Bio */}
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-pretty">
             <span className="text-foreground">&gt;</span> Building platforms that connect creators with music
           </p>
 
@@ -67,7 +67,7 @@ export default function Home() {
           </p>
           <p className="text-muted-foreground">
             <span className="text-foreground">&gt;</span> Head of platform @{" "}
-<a href="https://uppbeat.io" target="_blank" rel="noopener noreferrer" className="text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">Music Vine & Uppbeat</a>
+            <a href="https://uppbeat.io" target="_blank" rel="noopener noreferrer" className="text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground text-pretty">Music Vine & Uppbeat</a>
           </p>
 
           <nav className="flex flex-col space-y-2 pt-4 font-mono">

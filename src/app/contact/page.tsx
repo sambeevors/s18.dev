@@ -8,13 +8,11 @@ const links = [
     name: "github",
     url: "https://github.com/sambeevors",
     icon: Github,
-    command: "open github",
   },
   {
     name: "linkedin",
     url: "https://www.linkedin.com/in/sam-beevors-673a5b126/",
     icon: Linkedin,
-    command: "open linkedin",
   },
 ];
 
@@ -41,29 +39,31 @@ export default function Contact() {
           </div>
 
           {/* Links */}
-          <div className="flex flex-col gap-4">
-            {links.map((link, index) => (
-              <motion.a
-                key={link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
-                className="group flex items-center gap-3 border border-foreground px-6 py-4 transition-colors hover:bg-foreground hover:text-background"
-              >
-                <span className="text-muted-foreground group-hover:text-background/50">
-                  $
-                </span>
-                <span className="font-mono">{link.command}</span>
-                <link.icon className="ml-auto size-5" />
-              </motion.a>
-            ))}
+          <div>
+            <h2 className="mb-4 text-sm text-muted-foreground">
+              $ ls ~/links
+            </h2>
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              {links.map((link, index) => (
+                <motion.a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, delay: index * 0.1 }}
+                  className="group flex items-center gap-3 border border-foreground px-5 py-3 transition-colors hover:border-code-yellow"
+                >
+                  <link.icon className="size-5 text-muted-foreground transition-colors group-hover:text-code-yellow" />
+                  <span className="font-mono">{link.name}</span>
+                </motion.a>
+              ))}
+            </div>
           </div>
 
           {/* Terminal hint */}
-          <p className="mt-8 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Tip: Type{" "}
             <span className="text-code-yellow">&apos;contact&apos;</span> in the
             terminal for quick access

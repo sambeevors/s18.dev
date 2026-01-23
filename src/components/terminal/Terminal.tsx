@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { CldImage } from "next-cloudinary";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect } from "react";
-import { Sheet, SheetContent } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { currentDirectoryAtom, terminalHistoryAtom, terminalOpenAtom } from "./atoms";
 import { TerminalInput } from "./TerminalInput";
 import { TerminalOutput } from "./TerminalOutput";
@@ -151,6 +151,7 @@ export function MobileTerminal({ theme, setTheme }: TerminalProps) {
           showClose={false}
           className="flex w-full flex-col p-0 sm:max-w-xl"
         >
+          <SheetTitle className="sr-only">Terminal</SheetTitle>
           <TerminalHeader onClose={() => handleOpenChange(false)} />
           <TerminalContent theme={theme} setTheme={setTheme} />
         </SheetContent>

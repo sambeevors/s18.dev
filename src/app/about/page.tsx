@@ -32,7 +32,7 @@ const featuredWork = [
     description: "Band website with cryptic puzzles and interactive teasers, est 2019",
   },
   {
-    name: "Is This What I Look Like",
+    name: "Is This What I Look Like?",
     url: "https://isthiswhatilooklike.yourstruly.band",
     description: "Retro game EP promo with BTS and tour tickets",
   },
@@ -75,12 +75,12 @@ export default function About() {
               $ cat ~/stats.json
             </h2>
             <div className="grid max-w-2xl grid-cols-3 gap-4">
-              {stats.map((stat) => (
+              {stats.map((stat, index) => (
                 <motion.div
                   key={stat.label}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.3, delay: index * 0.1 }}
                   className="border border-foreground p-4"
                 >
                   <div className="text-2xl text-code-yellow sm:text-3xl">

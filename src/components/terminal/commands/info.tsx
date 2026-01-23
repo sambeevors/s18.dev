@@ -99,6 +99,20 @@ export const infoCommands: Record<string, Command> = {
               - Close terminal
             </span>
           </div>
+          <div>
+            <span className="text-code-yellow">history</span>
+            <span className="text-muted-foreground">
+              {" "}
+              - Show command history
+            </span>
+          </div>
+          <div>
+            <span className="text-code-yellow">wordle</span>
+            <span className="text-muted-foreground">
+              {" "}
+              - Play Wordle game
+            </span>
+          </div>
         </div>
       </div>
     ),

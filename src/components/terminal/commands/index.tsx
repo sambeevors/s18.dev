@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { infoCommands } from "./info";
 import { navigationCommands } from "./navigation";
 import { funCommands } from "./fun";
+import { gameCommands } from "./games";
 
 export type CommandContext = {
   currentDirectory: string;
@@ -23,6 +24,7 @@ export const commands: Record<string, Command> = {
   ...infoCommands,
   ...navigationCommands,
   ...funCommands,
+  ...gameCommands,
 };
 
 export function executeCommand(

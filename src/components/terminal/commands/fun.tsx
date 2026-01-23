@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAtomValue } from "jotai";
 import type { Command, CommandContext } from "./index";
+import { commandHistoryAtom } from "../atoms";
 
 const ASCII_LOGO = `
-   ___  __  ___       __
-  / _ \\/ / ( _ )  ___/ /__ _  __
- _\\_, / _ \\/ _  |/ _  / -_) |/ /
-(_)__/ _//_//_/ \\_,_/\\__/|___/
+     _  ___        _
+ ___/ |( _ )    __| | _____   __
+/ __| |/ _ \\   / _\` |/ _ \\ \\ / /
+\\__ \\ | (_) | | (_| |  __/\\ V /
+|___/_|\\___/   \\__,_|\\___| \\_/
 `;
 
 const MatrixEffect = () => {
@@ -43,6 +46,25 @@ const MatrixEffect = () => {
       <div className="mt-2 text-muted-foreground">
         [Matrix effect ended after 3 seconds]
       </div>
+    </div>
+  );
+};
+
+const HistoryDisplay = () => {
+  const commandHistory = useAtomValue(commandHistoryAtom);
+
+  if (commandHistory.length === 0) {
+    return <span className="text-muted-foreground">No commands in history</span>;
+  }
+
+  return (
+    <div className="space-y-1">
+      {commandHistory.map((cmd, i) => (
+        <div key={i}>
+          <span className="text-muted-foreground mr-2">{i + 1}</span>
+          {cmd}
+        </div>
+      ))}
     </div>
   );
 };
@@ -219,5 +241,11 @@ export const funCommands: Record<string, Command> = {
     name: "echo",
     description: "Print message",
     execute: (args: string[]) => <span>{args.join(" ")}</span>,
+  },
+
+  history: {
+    name: "history",
+    description: "Show command history",
+    execute: () => <HistoryDisplay />,
   },
 };

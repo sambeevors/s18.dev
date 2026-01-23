@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={ptMono.variable}>
+    <html lang="en" className={ptMono.variable} suppressHydrationWarning>
       <body className="relative flex h-dvh flex-col overflow-hidden bg-background font-mono text-foreground antialiased">
         <Nav />
         <Providers>
