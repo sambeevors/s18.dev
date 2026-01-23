@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames";
 import Link from "next/link";
 import { type ReactNode, useState } from "react";
@@ -32,7 +34,7 @@ const Nav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <div className="sticky top-0 z-50 flex h-24 w-full items-center justify-between border-b border-white bg-black p-6 sm:space-x-8">
+    <div className="sticky top-0 z-50 flex h-24 w-full items-center justify-between border-b border-foreground bg-background p-6 sm:space-x-8">
       <NavLogo />
       <button
         role="button"
@@ -56,14 +58,13 @@ const Nav = () => {
       </button>
       <nav
         className={classNames(
-          "pointer-events-none absolute inset-x-0 top-24 bottom-0 flex h-[calc(100dvh-6rem)] w-full flex-col items-center justify-center space-y-16 bg-black lowercase opacity-0 transition duration-300",
+          "pointer-events-none absolute inset-x-0 top-24 bottom-0 flex h-[calc(100dvh-6rem)] w-full flex-col items-center justify-center space-y-16 bg-background lowercase opacity-0 transition duration-300",
           "sm:pointer-events-auto sm:relative sm:inset-auto sm:h-auto sm:w-auto sm:flex-row sm:justify-start sm:space-x-8 sm:space-y-0 sm:bg-transparent sm:opacity-100 sm:transition-none",
           {
             "pointer-events-auto opacity-100": isMenuOpen,
           }
         )}
       >
-        <NavItem href="/portfolio">Portfolio</NavItem>
         <NavItem href="/about">About</NavItem>
         <NavItem href="/contact">Contact</NavItem>
       </nav>

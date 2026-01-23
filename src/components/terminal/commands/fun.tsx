@@ -1,0 +1,223 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Command, CommandContext } from "./index";
+
+const ASCII_LOGO = `
+   ___  __  ___       __
+  / _ \\/ / ( _ )  ___/ /__ _  __
+ _\\_, / _ \\/ _  |/ _  / -_) |/ /
+(_)__/ _//_//_/ \\_,_/\\__/|___/
+`;
+
+const MatrixEffect = () => {
+  const [lines, setLines] = useState<string[]>([]);
+
+  useEffect(() => {
+    const chars = "abcdefghijklmnopqrstuvwxyz0123456789@#$%^&*";
+    const interval = setInterval(() => {
+      const newLine = Array.from(
+        { length: 40 },
+        () => chars[Math.floor(Math.random() * chars.length)]
+      ).join("");
+      setLines((prev) => [...prev.slice(-10), newLine]);
+    }, 100);
+
+    const timeout = setTimeout(() => {
+      clearInterval(interval);
+    }, 3000);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, []);
+
+  return (
+    <div className="font-mono text-xs text-green-500">
+      {lines.map((line, i) => (
+        <div key={i} style={{ opacity: (i + 1) / lines.length }}>
+          {line}
+        </div>
+      ))}
+      <div className="mt-2 text-muted-foreground">
+        [Matrix effect ended after 3 seconds]
+      </div>
+    </div>
+  );
+};
+
+export const funCommands: Record<string, Command> = {
+  neofetch: {
+    name: "neofetch",
+    description: "System info",
+    execute: (_args, context) => (
+      <div className="flex gap-4">
+        <pre className="text-code-yellow text-xs">{ASCII_LOGO}</pre>
+        <div className="space-y-1 text-sm">
+          <div>
+            <span className="text-code-yellow">guest</span>
+            <span className="text-muted-foreground">@</span>
+            <span className="text-code-yellow">s18.dev</span>
+          </div>
+          <div className="text-muted-foreground">-----------</div>
+          <div>
+            <span className="text-code-yellow">OS:</span> s18.dev v1.0
+          </div>
+          <div>
+            <span className="text-code-yellow">Host:</span> Next.js 15
+          </div>
+          <div>
+            <span className="text-code-yellow">Kernel:</span> React 19
+          </div>
+          <div>
+            <span className="text-code-yellow">Shell:</span> Terminal v1.0
+          </div>
+          <div>
+            <span className="text-code-yellow">Theme:</span> {context.theme}
+          </div>
+        </div>
+      </div>
+    ),
+  },
+
+  cowsay: {
+    name: "cowsay",
+    description: "ASCII cow",
+    execute: (args: string[]) => {
+      const message = args.join(" ") || "Moo!";
+      const border = "-".repeat(message.length + 2);
+      return (
+        <pre className="text-sm">
+          {` ${border}\n`}
+          {`< ${message} >\n`}
+          {` ${border}\n`}
+          {`        \\   ^__^\n`}
+          {`         \\  (oo)\\_______\n`}
+          {`            (__)\\       )\\/\\\n`}
+          {`                ||----w |\n`}
+          {`                ||     ||\n`}
+        </pre>
+      );
+    },
+  },
+
+  matrix: {
+    name: "matrix",
+    description: "Matrix effect",
+    execute: () => <MatrixEffect />,
+  },
+
+  theme: {
+    name: "theme",
+    description: "Change theme",
+    execute: (args: string[], context: CommandContext) => {
+      const themeName = args[0]?.toLowerCase();
+      const themes = ["default", "crt", "amber", "pink"];
+
+      if (!themeName) {
+        return (
+          <div className="space-y-1">
+            <div className="text-muted-foreground">
+              Usage: theme &lt;name&gt;
+            </div>
+            <div>
+              Available themes:{" "}
+              {themes.map((t, i) => (
+                <span key={t}>
+                  <span className="text-code-yellow">{t}</span>
+                  {i < themes.length - 1 && ", "}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      if (!themes.includes(themeName)) {
+        return (
+          <span className="text-red-400">
+            Unknown theme: {themeName}. Available: {themes.join(", ")}
+          </span>
+        );
+      }
+
+      context.setTheme(themeName);
+      return (
+        <span className="text-code-yellow">
+          Theme changed to {themeName}
+        </span>
+      );
+    },
+  },
+
+  // Secret/fun commands
+  sudo: {
+    name: "sudo",
+    description: "Run as root",
+    execute: () => (
+      <span className="text-red-400">
+        guest is not in the sudoers file. This incident will be reported.
+      </span>
+    ),
+  },
+
+  rm: {
+    name: "rm",
+    description: "Remove files",
+    execute: (args: string[]) => {
+      if (args.includes("-rf") && args.includes("/")) {
+        return (
+          <span className="text-code-yellow">
+            Nice try. System protected by plot armor.
+          </span>
+        );
+      }
+      return (
+        <span className="text-red-400">
+          rm: permission denied
+        </span>
+      );
+    },
+  },
+
+  vim: {
+    name: "vim",
+    description: "Text editor",
+    execute: () => (
+      <div className="space-y-1">
+        <div>You are now trapped in vim...</div>
+        <div className="text-muted-foreground">
+          (Just kidding. Type &apos;exit&apos; or press Escape to close the terminal)
+        </div>
+      </div>
+    ),
+  },
+
+  exit: {
+    name: "exit",
+    description: "Close terminal",
+    execute: (_args: string[], context: CommandContext) => {
+      setTimeout(() => context.closeTerminal(), 100);
+      return <span className="text-muted-foreground">Closing terminal...</span>;
+    },
+  },
+
+  whoami: {
+    name: "whoami",
+    description: "Current user",
+    execute: () => <span>guest</span>,
+  },
+
+  date: {
+    name: "date",
+    description: "Current date",
+    execute: () => <span>{new Date().toString()}</span>,
+  },
+
+  echo: {
+    name: "echo",
+    description: "Print message",
+    execute: (args: string[]) => <span>{args.join(" ")}</span>,
+  },
+};

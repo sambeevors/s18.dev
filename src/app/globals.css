@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* Theme CSS variables */
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --primary: #ffc967;
+  --primary-foreground: #000000;
+  --muted: #ffffff33;
+  --muted-foreground: #ffffff80;
+  --border: #ffffff;
+  --input: #ffffff;
+  --ring: #ffc967;
+  --radius: 0px;
+  --code-accent: #ffc967;
+}
+
+/* CRT theme - green phosphor with scanlines */
+.theme-crt {
+  --background: #0a0a0a;
+  --foreground: #33ff33;
+  --primary: #33ff33;
+  --primary-foreground: #000000;
+  --muted: #33ff3333;
+  --muted-foreground: #33ff3380;
+  --border: #33ff33;
+  --input: #33ff33;
+  --ring: #33ff33;
+  --code-accent: #66ff66;
+}
+
+/* Amber theme */
+.theme-amber {
+  --background: #000000;
+  --foreground: #ffaa00;
+  --primary: #ffaa00;
+  --primary-foreground: #000000;
+  --muted: #ffaa0033;
+  --muted-foreground: #ffaa0080;
+  --border: #ffaa00;
+  --input: #ffaa00;
+  --ring: #ffaa00;
+  --code-accent: #ffcc66;
+}
+
+/* Pink theme */
+.theme-pink {
+  --background: #0d0008;
+  --foreground: #ff66b2;
+  --primary: #ff66b2;
+  --primary-foreground: #000000;
+  --muted: #ff66b233;
+  --muted-foreground: #ff66b280;
+  --border: #ff66b2;
+  --input: #ff66b2;
+  --ring: #ff66b2;
+  --code-accent: #66ccff;
+}
+
+@theme inline {
+  --font-mono: "PT Mono", monospace;
+  --font-size-title: clamp(2.25rem, 4vw, 3.75rem);
+  --color-code-yellow: var(--code-accent);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes blink {
+    0% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+@utility min-h-screen-no-nav {
+  min-height: calc(100dvh - 6rem);
+}
+
+@utility min-h-viewport {
+  min-height: calc(100dvh - 6rem - 24px);
+}
+
+/* CRT scanline effect */
+.theme-crt::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.15) 2px 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0.97;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.98;
+  }
+}
+
+/* CRT curved screen effect */
+.theme-crt {
+  position: relative;
+}
+
+.theme-crt::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Text selection */
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Link hover animation - typewriter underline */
+@keyframes typewriter-underline {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.type::after {
+  content: "█" !important;
+}
+
+/* Theme-aware logo tinting */
+.themed-logo {
+  filter: brightness(0) invert(1);
+  transition: filter 0.3s ease;
+}
+
+.theme-crt .themed-logo {
+  filter: brightness(0) saturate(100%) invert(85%) sepia(53%) saturate(5765%) hue-rotate(71deg) brightness(107%) contrast(106%);
+}
+
+.theme-amber .themed-logo {
+  filter: brightness(0) saturate(100%) invert(73%) sepia(54%) saturate(1032%) hue-rotate(359deg) brightness(103%) contrast(104%);
+}
+
+.theme-pink .themed-logo {
+  filter: brightness(0) saturate(100%) invert(55%) sepia(67%) saturate(1000%) hue-rotate(295deg) brightness(102%) contrast(101%);
+}
