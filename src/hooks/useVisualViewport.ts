@@ -2,28 +2,36 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-export function useVisualViewport() {
-  const [height, setHeight] = useState<number | null>(null);
+type VisualViewportState = {
+  height: number;
+  offsetTop: number;
+} | null;
 
-  const updateHeight = useCallback(() => {
+export function useVisualViewport() {
+  const [viewport, setViewport] = useState<VisualViewportState>(null);
+
+  const update = useCallback(() => {
     if (window.visualViewport) {
-      setHeight(window.visualViewport.height);
+      setViewport({
+        height: window.visualViewport.height,
+        offsetTop: window.visualViewport.offsetTop,
+      });
     }
   }, []);
 
   useEffect(() => {
-    updateHeight();
-    const viewport = window.visualViewport;
-    if (!viewport) return;
+    update();
+    const vv = window.visualViewport;
+    if (!vv) return;
 
-    viewport.addEventListener("resize", updateHeight);
-    viewport.addEventListener("scroll", updateHeight);
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
 
     return () => {
-      viewport.removeEventListener("resize", updateHeight);
-      viewport.removeEventListener("scroll", updateHeight);
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
     };
-  }, [updateHeight]);
+  }, [update]);
 
-  return height;
+  return viewport;
 }

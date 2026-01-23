@@ -95,7 +95,7 @@ export function MobileTerminal({ theme, setTheme }: TerminalProps) {
   const [isOpen, setIsOpen] = useAtom(terminalOpenAtom);
   const setCurrentDirectory = useSetAtom(currentDirectoryAtom);
   const pathname = usePathname();
-  const viewportHeight = useVisualViewport();
+  const viewport = useVisualViewport();
 
   // Sync current directory with pathname
   useEffect(() => {
@@ -152,7 +152,11 @@ export function MobileTerminal({ theme, setTheme }: TerminalProps) {
           side="right"
           showClose={false}
           className="flex w-full flex-col p-0 sm:max-w-xl"
-          style={viewportHeight ? { height: viewportHeight } : undefined}
+          style={
+            viewport
+              ? { height: viewport.height, top: viewport.offsetTop }
+              : undefined
+          }
         >
           <SheetTitle className="sr-only">Terminal</SheetTitle>
           <TerminalHeader onClose={() => handleOpenChange(false)} />
