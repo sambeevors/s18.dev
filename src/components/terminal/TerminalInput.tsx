@@ -10,7 +10,7 @@ import {
   terminalOpenAtom,
   currentDirectoryAtom,
 } from "./atoms";
-import { executeCommand, getCommandSuggestions } from "./commands";
+import { executeCommand, getCommandSuggestions, getCommonPrefix } from "./commands";
 
 type TerminalInputProps = {
   theme: string;
@@ -20,6 +20,7 @@ type TerminalInputProps = {
 export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
   const [input, setInput] = useState("");
   const [suggestion, setSuggestion] = useState("");
+  const [multipleSuggestions, setMultipleSuggestions] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -40,11 +41,22 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
       const suggestions = getCommandSuggestions(input);
       if (suggestions.length === 1 && suggestions[0] !== input) {
         setSuggestion(suggestions[0] ?? "");
+        setMultipleSuggestions([]);
+      } else if (suggestions.length > 1) {
+        const commonPrefix = getCommonPrefix(suggestions);
+        if (commonPrefix.length > input.length) {
+          setSuggestion(commonPrefix);
+        } else {
+          setSuggestion("");
+        }
+        setMultipleSuggestions([]);
       } else {
         setSuggestion("");
+        setMultipleSuggestions([]);
       }
     } else {
       setSuggestion("");
+      setMultipleSuggestions([]);
     }
   }, [input]);
 
@@ -69,6 +81,9 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
       const trimmedInput = input.trim();
 
       if (!trimmedInput) return;
+
+      // Clear multiple suggestions on submit
+      setMultipleSuggestions([]);
 
       const output = executeCommand(trimmedInput, {
         currentDirectory,
@@ -115,11 +130,25 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
       // Tab for autocomplete
       if (e.key === "Tab") {
         e.preventDefault();
+
         if (suggestion) {
+          // Complete with the suggestion (single match or common prefix)
           setInput(suggestion);
           setSuggestion("");
+          setMultipleSuggestions([]);
+        } else if (input.trim()) {
+          // Show all matching suggestions
+          const suggestions = getCommandSuggestions(input);
+          if (suggestions.length > 1) {
+            setMultipleSuggestions(suggestions);
+          }
         }
         return;
+      }
+
+      // Clear multiple suggestions on any other key
+      if (multipleSuggestions.length > 0) {
+        setMultipleSuggestions([]);
       }
 
       // Up arrow for history
@@ -154,11 +183,22 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
         return;
       }
     },
-    [suggestion, historyIndex, commandHistory, setHistoryIndex, clearHistory]
+    [suggestion, input, multipleSuggestions, historyIndex, commandHistory, setHistoryIndex, clearHistory]
   );
 
   return (
     <form onSubmit={handleSubmit} className="border-t border-foreground p-4 transition-colors focus-within:bg-foreground/20">
+      {/* Multiple suggestions display */}
+      {multipleSuggestions.length > 0 && (
+        <div className="mb-2 flex flex-wrap gap-2 text-sm">
+          {multipleSuggestions.map((cmd) => (
+            <span key={cmd} className="text-code-yellow">
+              {cmd}
+            </span>
+          ))}
+        </div>
+      )}
+
       <div className="flex items-center gap-2 font-mono text-base sm:text-sm">
         <span className="text-code-yellow">$</span>
         <div className="relative flex-1">
@@ -169,6 +209,7 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
             onChange={(e) => {
               setInput(e.target.value);
               setHistoryIndex(-1);
+              setMultipleSuggestions([]);
             }}
             onKeyDown={handleKeyDown}
             className="w-full bg-transparent outline-none focus-visible:outline-none! placeholder:text-muted-foreground"
@@ -177,6 +218,7 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
+            aria-label="Terminal command input"
           />
           {suggestion && (
             <span className="pointer-events-none absolute inset-0 text-muted-foreground">

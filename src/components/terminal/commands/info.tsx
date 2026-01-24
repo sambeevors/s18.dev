@@ -1,126 +1,90 @@
 import type { Command } from "./index";
+import { commands, commandCategories, getCommandsByCategory } from "./index";
+
+const HelpCommand = ({ commandName }: { commandName?: string }) => {
+  // Show detailed help for a specific command
+  if (commandName) {
+    const cmd = commands[commandName];
+    if (!cmd) {
+      return (
+        <span className="text-error">
+          No help available for: {commandName}
+        </span>
+      );
+    }
+
+    return (
+      <div className="space-y-2">
+        <div>
+          <span className="text-code-yellow">{cmd.name}</span>
+          <span className="text-muted-foreground"> - {cmd.description}</span>
+        </div>
+        {cmd.usage && (
+          <div>
+            <span className="text-muted-foreground">Usage: </span>
+            <span className="text-foreground">{cmd.usage}</span>
+          </div>
+        )}
+        {cmd.examples && cmd.examples.length > 0 && (
+          <div>
+            <div className="text-muted-foreground">Examples:</div>
+            {cmd.examples.map((example, i) => (
+              <div key={i} className="ml-2 text-code-yellow">
+                $ {example}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Show all commands grouped by category
+  const categorized = getCommandsByCategory();
+
+  return (
+    <div className="space-y-3">
+      <div className="text-code-yellow">Available commands:</div>
+      {(Object.entries(categorized) as [keyof typeof commandCategories, Command[]][])
+        .filter(([, cmds]) => cmds.length > 0)
+        .map(([category, cmds]) => (
+          <div key={category}>
+            <div className="text-muted-foreground text-sm mb-1">
+              {commandCategories[category]}
+            </div>
+            <div className="grid gap-1 ml-2">
+              {cmds.map((cmd) => (
+                <div key={cmd.name}>
+                  <span className="text-code-yellow">
+                    {cmd.usage ?? cmd.name}
+                  </span>
+                  <span className="text-muted-foreground"> - {cmd.description}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      <div className="text-muted-foreground text-sm mt-2">
+        Type &apos;help &lt;command&gt;&apos; for detailed help on a specific command.
+      </div>
+    </div>
+  );
+};
 
 export const infoCommands: Record<string, Command> = {
   help: {
     name: "help",
     description: "List all available commands",
-    execute: () => (
-      <div className="space-y-2">
-        <div className="text-code-yellow">Available commands:</div>
-        <div className="grid gap-1">
-          <div>
-            <span className="text-code-yellow">help</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - List all commands
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">about</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Learn about me
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">skills</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - View tech stack
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">contact</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Get in touch
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">ls</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - List available pages
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">cd &lt;page&gt;</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Navigate to page
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">pwd</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Show current page
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">clear</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Clear terminal
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">neofetch</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - System info
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">cowsay &lt;msg&gt;</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - ASCII cow
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">matrix</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Matrix effect
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">theme &lt;name&gt;</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Change theme (default, crt, amber, pink)
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">exit</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Close terminal
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">history</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Show command history
-            </span>
-          </div>
-          <div>
-            <span className="text-code-yellow">wordle</span>
-            <span className="text-muted-foreground">
-              {" "}
-              - Play Wordle game
-            </span>
-          </div>
-        </div>
-      </div>
-    ),
+    category: "info",
+    usage: "help [command]",
+    examples: ["help", "help theme", "help cd"],
+    execute: (args) => <HelpCommand commandName={args[0]} />,
   },
 
   about: {
     name: "about",
     description: "Learn about me",
+    category: "info",
     execute: () => (
       <div className="space-y-2">
         <div className="text-code-yellow">$ cat ~/about.txt</div>
@@ -144,6 +108,7 @@ export const infoCommands: Record<string, Command> = {
   skills: {
     name: "skills",
     description: "View tech stack",
+    category: "info",
     execute: () => (
       <div className="space-y-2">
         <div className="text-code-yellow">$ stack --current</div>
@@ -182,6 +147,7 @@ export const infoCommands: Record<string, Command> = {
   contact: {
     name: "contact",
     description: "Get in touch",
+    category: "info",
     execute: () => (
       <div className="space-y-2">
         <div className="text-code-yellow">$ cat ~/contact.txt</div>

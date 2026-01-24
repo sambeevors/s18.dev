@@ -57,9 +57,9 @@ const LetterBox = ({
   const baseClasses = "w-8 h-8 flex items-center justify-center font-bold uppercase text-sm";
 
   const stateClasses: Record<LetterState, string> = {
-    correct: "bg-green-600 text-white",
-    present: "bg-yellow-500 text-black",
-    absent: "bg-zinc-700 text-white",
+    correct: "bg-game-correct text-background",
+    present: "bg-game-present text-background",
+    absent: "bg-game-absent text-foreground",
     empty: "border border-foreground/30",
     current: "border border-foreground",
   };
@@ -181,11 +181,11 @@ const Wordle = () => {
       {gameOver && (
         <div className="space-y-2">
           {won ? (
-            <div className="text-green-500">
+            <div className="text-success">
               You got it in {guesses.length} {guesses.length === 1 ? "try" : "tries"}!
             </div>
           ) : (
-            <div className="text-red-400">
+            <div className="text-error">
               The word was: <span className="text-code-yellow">{targetWord}</span>
             </div>
           )}
@@ -205,6 +205,7 @@ export const gameCommands: Record<string, Command> = {
   wordle: {
     name: "wordle",
     description: "Play Wordle",
+    category: "games",
     execute: () => <Wordle />,
   },
 };

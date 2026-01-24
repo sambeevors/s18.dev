@@ -7,12 +7,20 @@
   --primary: #ffc967;
   --primary-foreground: #000000;
   --muted: #ffffff33;
-  --muted-foreground: #ffffff80;
+  --muted-foreground: #ffffffb3;
   --border: #ffffff;
   --input: #ffffff;
   --ring: #ffc967;
   --radius: 0px;
   --code-accent: #ffc967;
+  /* Semantic colors */
+  --error: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  /* Game colors (Wordle) */
+  --game-correct: #22c55e;
+  --game-present: #eab308;
+  --game-absent: #52525b;
 }
 
 /* CRT theme - green phosphor with scanlines */
@@ -22,11 +30,19 @@
   --primary: #33ff33;
   --primary-foreground: #000000;
   --muted: #33ff3333;
-  --muted-foreground: #33ff3380;
+  --muted-foreground: #33ff33b3;
   --border: #33ff33;
   --input: #33ff33;
   --ring: #33ff33;
   --code-accent: #66ff66;
+  /* Semantic colors - CRT green variants */
+  --error: #ff6b6b;
+  --success: #66ff66;
+  --warning: #ffff66;
+  /* Game colors */
+  --game-correct: #33ff33;
+  --game-present: #ccff33;
+  --game-absent: #1a3a1a;
 }
 
 /* Amber theme */
@@ -36,11 +52,19 @@
   --primary: #ffaa00;
   --primary-foreground: #000000;
   --muted: #ffaa0033;
-  --muted-foreground: #ffaa0080;
+  --muted-foreground: #ffaa00b3;
   --border: #ffaa00;
   --input: #ffaa00;
   --ring: #ffaa00;
   --code-accent: #ffcc66;
+  /* Semantic colors - amber variants */
+  --error: #ff6b4a;
+  --success: #7fff00;
+  --warning: #ffdd55;
+  /* Game colors */
+  --game-correct: #ffcc00;
+  --game-present: #cc8800;
+  --game-absent: #3d2800;
 }
 
 /* Pink theme */
@@ -50,11 +74,19 @@
   --primary: #ff66b2;
   --primary-foreground: #000000;
   --muted: #ff66b233;
-  --muted-foreground: #ff66b280;
+  --muted-foreground: #ff66b2b3;
   --border: #ff66b2;
   --input: #ff66b2;
   --ring: #ff66b2;
   --code-accent: #66ccff;
+  /* Semantic colors - pink theme variants */
+  --error: #ff4d6d;
+  --success: #6bff8a;
+  --warning: #ffcc66;
+  /* Game colors */
+  --game-correct: #ff66b2;
+  --game-present: #cc66ff;
+  --game-absent: #3d0020;
 }
 
 /* Light theme */
@@ -64,11 +96,19 @@
   --primary: #0066cc;
   --primary-foreground: #ffffff;
   --muted: #1a1a1a33;
-  --muted-foreground: #1a1a1a80;
+  --muted-foreground: #1a1a1ab3;
   --border: #1a1a1a;
   --input: #1a1a1a;
   --ring: #0066cc;
   --code-accent: #0066cc;
+  /* Semantic colors - light theme */
+  --error: #dc2626;
+  --success: #16a34a;
+  --warning: #ca8a04;
+  /* Game colors */
+  --game-correct: #22c55e;
+  --game-present: #eab308;
+  --game-absent: #71717a;
 }
 
 @theme inline {
@@ -84,6 +124,12 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-error: var(--error);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-game-correct: var(--game-correct);
+  --color-game-present: var(--game-present);
+  --color-game-absent: var(--game-absent);
   --radius: var(--radius);
   --animate-blink: blink 1s step-end infinite;
 
@@ -200,4 +246,16 @@ html {
 
 .theme-light .themed-logo {
   filter: brightness(0) invert(0);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

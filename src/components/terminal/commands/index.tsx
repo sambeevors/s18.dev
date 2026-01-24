@@ -14,10 +14,24 @@ export type CommandContext = {
   setTheme: (theme: string) => void;
 };
 
+export type CommandCategory = "info" | "navigation" | "fun" | "games" | "system";
+
 export type Command = {
   name: string;
   description: string;
+  category?: CommandCategory;
+  usage?: string;
+  examples?: string[];
+  hidden?: boolean;
   execute: (args: string[], context: CommandContext) => ReactNode;
+};
+
+export const commandCategories: Record<CommandCategory, string> = {
+  info: "Information",
+  navigation: "Navigation",
+  fun: "Fun",
+  games: "Games",
+  system: "System",
 };
 
 export const commands: Record<string, Command> = {
@@ -26,6 +40,25 @@ export const commands: Record<string, Command> = {
   ...funCommands,
   ...gameCommands,
 };
+
+export function getCommandsByCategory(): Record<CommandCategory, Command[]> {
+  const categorized: Record<CommandCategory, Command[]> = {
+    info: [],
+    navigation: [],
+    fun: [],
+    games: [],
+    system: [],
+  };
+
+  Object.values(commands).forEach((cmd) => {
+    if (!cmd.hidden) {
+      const category = cmd.category ?? "system";
+      categorized[category].push(cmd);
+    }
+  });
+
+  return categorized;
+}
 
 export function executeCommand(
   input: string,
@@ -38,11 +71,32 @@ export function executeCommand(
   const command = commands[commandName];
 
   if (!command) {
+    // Try to find similar commands
+    const suggestions = Object.keys(commands).filter((cmd) => {
+      // Simple similarity check: shares first 2 chars or levenshtein-like matching
+      return cmd.startsWith(commandName.slice(0, 2)) ||
+             commandName.startsWith(cmd.slice(0, 2));
+    }).slice(0, 3);
+
     return (
-      <span className="text-red-400">
-        Command not found: {commandName}. Type &apos;help&apos; for available
-        commands.
-      </span>
+      <div>
+        <span className="text-error">
+          Command not found: {commandName}
+        </span>
+        {suggestions.length > 0 && (
+          <div className="mt-1 text-muted-foreground">
+            Did you mean: {suggestions.map((s, i) => (
+              <span key={s}>
+                <span className="text-code-yellow">{s}</span>
+                {i < suggestions.length - 1 && ", "}
+              </span>
+            ))}?
+          </div>
+        )}
+        <div className="mt-1 text-muted-foreground">
+          Type &apos;help&apos; for available commands.
+        </div>
+      </div>
     );
   }
 
@@ -51,5 +105,20 @@ export function executeCommand(
 
 export function getCommandSuggestions(partial: string): string[] {
   const lower = partial.toLowerCase();
-  return Object.keys(commands).filter((cmd) => cmd.startsWith(lower));
+  return Object.keys(commands)
+    .filter((cmd) => cmd.startsWith(lower) && !commands[cmd]?.hidden)
+    .sort();
+}
+
+export function getCommonPrefix(suggestions: string[]): string {
+  if (suggestions.length === 0) return "";
+  if (suggestions.length === 1) return suggestions[0] ?? "";
+
+  let prefix = suggestions[0] ?? "";
+  for (const suggestion of suggestions) {
+    while (!suggestion.startsWith(prefix)) {
+      prefix = prefix.slice(0, -1);
+    }
+  }
+  return prefix;
 }

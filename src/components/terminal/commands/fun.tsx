@@ -37,7 +37,7 @@ const MatrixEffect = () => {
   }, []);
 
   return (
-    <div className="font-mono text-xs text-green-500">
+    <div className="font-mono text-xs text-success">
       {lines.map((line, i) => (
         <div key={i} style={{ opacity: (i + 1) / lines.length }}>
           {line}
@@ -70,9 +70,10 @@ const HistoryDisplay = () => {
 };
 
 export const funCommands: Record<string, Command> = {
-  neofetch: {
-    name: "neofetch",
+  sysinfo: {
+    name: "sysinfo",
     description: "System info",
+    category: "system",
     execute: (_args, context) => (
       <div className="flex gap-4">
         <pre className="text-code-yellow text-xs">{ASCII_LOGO}</pre>
@@ -106,6 +107,9 @@ export const funCommands: Record<string, Command> = {
   cowsay: {
     name: "cowsay",
     description: "ASCII cow",
+    category: "fun",
+    usage: "cowsay [message]",
+    examples: ["cowsay Hello!", "cowsay Moo!"],
     execute: (args: string[]) => {
       const message = args.join(" ") || "Moo!";
       const border = "-".repeat(message.length + 2);
@@ -127,12 +131,16 @@ export const funCommands: Record<string, Command> = {
   matrix: {
     name: "matrix",
     description: "Matrix effect",
+    category: "fun",
     execute: () => <MatrixEffect />,
   },
 
   theme: {
     name: "theme",
     description: "Change theme",
+    category: "fun",
+    usage: "theme <name>",
+    examples: ["theme crt", "theme amber", "theme pink", "theme light", "theme default"],
     execute: (args: string[], context: CommandContext) => {
       const themeName = args[0]?.toLowerCase();
       const themes = ["default", "crt", "amber", "pink", "light"];
@@ -147,7 +155,8 @@ export const funCommands: Record<string, Command> = {
               Available themes:{" "}
               {themes.map((t, i) => (
                 <span key={t}>
-                  <span className="text-code-yellow">{t}</span>
+                  <span className={t === context.theme ? "text-code-yellow" : "text-foreground"}>{t}</span>
+                  {t === context.theme && <span className="text-muted-foreground"> (current)</span>}
                   {i < themes.length - 1 && ", "}
                 </span>
               ))}
@@ -158,7 +167,7 @@ export const funCommands: Record<string, Command> = {
 
       if (!themes.includes(themeName)) {
         return (
-          <span className="text-red-400">
+          <span className="text-error">
             Unknown theme: {themeName}. Available: {themes.join(", ")}
           </span>
         );
@@ -177,8 +186,10 @@ export const funCommands: Record<string, Command> = {
   sudo: {
     name: "sudo",
     description: "Run as root",
+    category: "fun",
+    hidden: true,
     execute: () => (
-      <span className="text-red-400">
+      <span className="text-error">
         guest is not in the sudoers file. This incident will be reported.
       </span>
     ),
@@ -187,6 +198,8 @@ export const funCommands: Record<string, Command> = {
   rm: {
     name: "rm",
     description: "Remove files",
+    category: "fun",
+    hidden: true,
     execute: (args: string[]) => {
       if (args.includes("-rf") && args.includes("/")) {
         return (
@@ -196,7 +209,7 @@ export const funCommands: Record<string, Command> = {
         );
       }
       return (
-        <span className="text-red-400">
+        <span className="text-error">
           rm: permission denied
         </span>
       );
@@ -206,6 +219,8 @@ export const funCommands: Record<string, Command> = {
   vim: {
     name: "vim",
     description: "Text editor",
+    category: "fun",
+    hidden: true,
     execute: () => (
       <div className="space-y-1">
         <div>You are now trapped in vim...</div>
@@ -219,6 +234,7 @@ export const funCommands: Record<string, Command> = {
   exit: {
     name: "exit",
     description: "Close terminal",
+    category: "system",
     execute: (_args: string[], context: CommandContext) => {
       setTimeout(() => context.closeTerminal(), 100);
       return <span className="text-muted-foreground">Closing terminal...</span>;
@@ -228,24 +244,21 @@ export const funCommands: Record<string, Command> = {
   whoami: {
     name: "whoami",
     description: "Current user",
+    category: "system",
     execute: () => <span>guest</span>,
   },
 
   date: {
     name: "date",
     description: "Current date",
+    category: "system",
     execute: () => <span>{new Date().toString()}</span>,
-  },
-
-  echo: {
-    name: "echo",
-    description: "Print message",
-    execute: (args: string[]) => <span>{args.join(" ")}</span>,
   },
 
   history: {
     name: "history",
     description: "Show command history",
+    category: "system",
     execute: () => <HistoryDisplay />,
   },
 };
