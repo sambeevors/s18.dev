@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-export type Theme = "default" | "crt" | "amber" | "pink";
+export type Theme = "default" | "crt" | "amber" | "pink" | "light";
 
 const THEME_STORAGE_KEY = "s18-theme";
 
@@ -14,7 +14,7 @@ export function useTheme() {
   useEffect(() => {
     setMounted(true);
     const stored = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
-    if (stored && ["default", "crt", "amber", "pink"].includes(stored)) {
+    if (stored && ["default", "crt", "amber", "pink", "light"].includes(stored)) {
       setThemeState(stored);
     }
   }, []);
@@ -24,7 +24,7 @@ export function useTheme() {
     if (!mounted) return;
 
     const html = document.documentElement;
-    html.classList.remove("theme-crt", "theme-amber", "theme-pink");
+    html.classList.remove("theme-crt", "theme-amber", "theme-pink", "theme-light");
 
     if (theme !== "default") {
       html.classList.add(`theme-${theme}`);
@@ -34,7 +34,7 @@ export function useTheme() {
   }, [theme, mounted]);
 
   const setTheme = useCallback((newTheme: string) => {
-    if (["default", "crt", "amber", "pink"].includes(newTheme)) {
+    if (["default", "crt", "amber", "pink", "light"].includes(newTheme)) {
       setThemeState(newTheme as Theme);
     }
   }, []);

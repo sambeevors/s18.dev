@@ -57,6 +57,20 @@
   --code-accent: #66ccff;
 }
 
+/* Light theme */
+.theme-light {
+  --background: #f5f5f5;
+  --foreground: #1a1a1a;
+  --primary: #0066cc;
+  --primary-foreground: #ffffff;
+  --muted: #1a1a1a33;
+  --muted-foreground: #1a1a1a80;
+  --border: #1a1a1a;
+  --input: #1a1a1a;
+  --ring: #0066cc;
+  --code-accent: #0066cc;
+}
+
 @theme inline {
   --font-mono: "PT Mono", monospace;
   --font-size-title: clamp(2.25rem, 4vw, 3.75rem);
@@ -182,4 +196,8 @@ html {
 
 .theme-pink .themed-logo {
   filter: brightness(0) saturate(100%) invert(55%) sepia(67%) saturate(1000%) hue-rotate(295deg) brightness(102%) contrast(101%);
+}
+
+.theme-light .themed-logo {
+  filter: brightness(0) invert(0);
 }

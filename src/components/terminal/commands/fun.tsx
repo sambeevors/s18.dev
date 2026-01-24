@@ -135,7 +135,7 @@ export const funCommands: Record<string, Command> = {
     description: "Change theme",
     execute: (args: string[], context: CommandContext) => {
       const themeName = args[0]?.toLowerCase();
-      const themes = ["default", "crt", "amber", "pink"];
+      const themes = ["default", "crt", "amber", "pink", "light"];
 
       if (!themeName) {
         return (
