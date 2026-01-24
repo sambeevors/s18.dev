@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { CldImage } from "next-cloudinary";
 import Link from "next/link";
 import { TypeAnimation } from "react-type-animation";

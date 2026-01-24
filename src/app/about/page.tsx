@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 
 const stats = [
@@ -99,10 +100,15 @@ export default function About() {
             <h2 className="mb-4 text-sm text-muted-foreground">
               $ stack --current
             </h2>
-            <div className="space-y-3">
+            <div className="space-y-3 group">
               {Object.entries(stack).map(([category, items]) => (
-                <div key={category} className="flex flex-wrap gap-2">
-                  <span className="w-24 shrink-0 text-muted-foreground">
+                <div key={category} className={cn(
+                  "flex flex-wrap gap-2",
+                  {
+                    "opacity-50 group-hover:opacity-100": category === 'previously'
+                  }
+                )}>
+                  <span className="w-26 shrink-0 text-muted-foreground">
                     {category}:
                   </span>
                   {items.map((item, i) => (
@@ -190,8 +196,8 @@ export default function About() {
               {commits.map((commit, index) => (
                 <div
                   key={commit.hash}
-                  className="flex gap-3 transition-opacity duration-300 group-hover:!opacity-100"
-                  style={{ opacity: 1 - (index * 0.8) / (commits.length - 1) }}
+                  className="flex gap-3 transition-opacity duration-300 opacity-(--opacity) group-hover:opacity-100"
+                  style={{ '--opacity': 1 - (index * 0.8) / (commits.length - 1) } as React.CSSProperties}
                 >
                   <span className="text-code-yellow">{commit.hash}</span>
                   <span>{commit.message}</span>
