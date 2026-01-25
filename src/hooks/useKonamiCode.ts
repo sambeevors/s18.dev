@@ -35,7 +35,7 @@ export function useKonamiCode(onActivate: () => void) {
         onActivate();
       }
     },
-    [inputSequence, isActivated, onActivate]
+    [inputSequence, isActivated, onActivate],
   );
 
   useEffect(() => {

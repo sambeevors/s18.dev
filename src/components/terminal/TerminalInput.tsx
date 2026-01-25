@@ -9,15 +9,27 @@ import {
   terminalHistoryAtom,
   terminalOpenAtom,
   currentDirectoryAtom,
+  type TerminalPosition,
 } from "./atoms";
-import { executeCommand, getCommandSuggestions, getCommonPrefix } from "./commands";
+import {
+  executeCommand,
+  getCommandSuggestions,
+  getCommonPrefix,
+} from "./commands";
 
 type TerminalInputProps = {
   theme: string;
   setTheme: (theme: string) => void;
+  terminalPosition: TerminalPosition;
+  setTerminalPosition: (position: TerminalPosition) => void;
 };
 
-export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
+export function TerminalInput({
+  theme,
+  setTheme,
+  terminalPosition,
+  setTerminalPosition,
+}: TerminalInputProps) {
   const [input, setInput] = useState("");
   const [suggestion, setSuggestion] = useState("");
   const [multipleSuggestions, setMultipleSuggestions] = useState<string[]>([]);
@@ -72,7 +84,7 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
     (path: string) => {
       router.push(path);
     },
-    [router]
+    [router],
   );
 
   const handleSubmit = useCallback(
@@ -93,6 +105,8 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
         navigate,
         theme,
         setTheme,
+        terminalPosition,
+        setTerminalPosition,
       });
 
       setTerminalHistory((prev) => [
@@ -119,10 +133,12 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
       navigate,
       theme,
       setTheme,
+      terminalPosition,
+      setTerminalPosition,
       setTerminalHistory,
       setCommandHistory,
       setHistoryIndex,
-    ]
+    ],
   );
 
   const handleKeyDown = useCallback(
@@ -183,11 +199,22 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
         return;
       }
     },
-    [suggestion, input, multipleSuggestions, historyIndex, commandHistory, setHistoryIndex, clearHistory]
+    [
+      suggestion,
+      input,
+      multipleSuggestions,
+      historyIndex,
+      commandHistory,
+      setHistoryIndex,
+      clearHistory,
+    ],
   );
 
   return (
-    <form onSubmit={handleSubmit} className="border-t border-foreground p-4 transition-colors focus-within:bg-foreground/20">
+    <form
+      onSubmit={handleSubmit}
+      className="border-foreground focus-within:bg-foreground/20 border-t p-4 transition-colors"
+    >
       {/* Multiple suggestions display */}
       {multipleSuggestions.length > 0 && (
         <div className="mb-2 flex flex-wrap gap-2 text-sm">
@@ -212,7 +239,7 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
               setMultipleSuggestions([]);
             }}
             onKeyDown={handleKeyDown}
-            className="w-full bg-transparent outline-none focus-visible:outline-none! placeholder:text-muted-foreground"
+            className="placeholder:text-muted-foreground w-full bg-transparent outline-none focus-visible:outline-none!"
             placeholder="Type a command..."
             autoComplete="off"
             autoCapitalize="off"
@@ -221,7 +248,7 @@ export function TerminalInput({ theme, setTheme }: TerminalInputProps) {
             aria-label="Terminal command input"
           />
           {suggestion && (
-            <span className="pointer-events-none absolute inset-0 text-muted-foreground">
+            <span className="text-muted-foreground pointer-events-none absolute inset-0">
               <span className="invisible">{input}</span>
               {suggestion.slice(input.length)}
             </span>

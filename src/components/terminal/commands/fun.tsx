@@ -138,7 +138,7 @@ export const funCommands: Record<string, Command> = {
   theme: {
     name: "theme",
     description: "Change theme",
-    category: "fun",
+    category: "preferences",
     usage: "theme <name>",
     examples: ["theme crt", "theme amber", "theme pink", "theme light", "theme default"],
     execute: (args: string[], context: CommandContext) => {
@@ -260,5 +260,54 @@ export const funCommands: Record<string, Command> = {
     description: "Show command history",
     category: "system",
     execute: () => <HistoryDisplay />,
+  },
+
+  layout: {
+    name: "layout",
+    description: "Change terminal position",
+    category: "preferences",
+    usage: "layout <left|right>",
+    examples: ["layout left", "layout right"],
+    execute: (args: string[], context: CommandContext) => {
+      const position = args[0]?.toLowerCase();
+      const positions = ["left", "right"] as const;
+
+      if (!position) {
+        return (
+          <div className="space-y-1">
+            <div className="text-muted-foreground">
+              Usage: layout &lt;left|right&gt;
+            </div>
+            <div>
+              Current position:{" "}
+              <span className="text-code-yellow">{context.terminalPosition}</span>
+            </div>
+          </div>
+        );
+      }
+
+      if (!positions.includes(position as "left" | "right")) {
+        return (
+          <span className="text-error">
+            Invalid position: {position}. Use &apos;left&apos; or &apos;right&apos;.
+          </span>
+        );
+      }
+
+      if (position === context.terminalPosition) {
+        return (
+          <span className="text-muted-foreground">
+            Terminal is already on the {position}
+          </span>
+        );
+      }
+
+      context.setTerminalPosition(position as "left" | "right");
+      return (
+        <span className="text-code-yellow">
+          Terminal moved to {position}
+        </span>
+      );
+    },
   },
 };

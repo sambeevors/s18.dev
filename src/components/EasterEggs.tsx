@@ -48,7 +48,7 @@ function Confetti() {
       {particles.map((p) => (
         <div
           key={p.id}
-          className="absolute size-3 animate-fall"
+          className="animate-fall absolute size-3"
           style={{
             left: `${p.x}%`,
             top: `${p.y}%`,
@@ -82,15 +82,15 @@ function AchievementToast({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div className="fixed top-24 left-1/2 z-[9999] -translate-x-1/2 animate-slide-down">
-      <div className="border border-code-yellow bg-background px-6 py-4 shadow-lg">
+    <div className="animate-slide-down fixed top-28 left-1/2 z-9999 -translate-x-1/2">
+      <div className="border-code-yellow bg-background border px-6 py-4 shadow-lg">
         <div className="flex items-center gap-3">
           <span className="text-2xl">🏆</span>
           <div>
-            <div className="font-bold text-code-yellow">
+            <div className="text-code-yellow font-bold">
               Achievement Unlocked!
             </div>
-            <div className="text-sm text-muted-foreground">
+            <div className="text-muted-foreground text-sm">
               Konami Code Master
             </div>
           </div>

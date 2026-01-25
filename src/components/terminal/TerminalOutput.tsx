@@ -14,7 +14,7 @@ export function TerminalOutput() {
 
   return (
     <div className="flex-1 overflow-y-auto p-4 font-mono text-base sm:text-sm">
-      <div className="mb-4 text-muted-foreground">
+      <div className="text-muted-foreground mb-4">
         <div>Welcome to s18.dev terminal v1.0</div>
         <div>Type &apos;help&apos; for available commands.</div>
       </div>

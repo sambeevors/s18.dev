@@ -4,6 +4,8 @@ import { navigationCommands } from "./navigation";
 import { funCommands } from "./fun";
 import { gameCommands } from "./games";
 
+import type { TerminalPosition } from "../atoms";
+
 export type CommandContext = {
   currentDirectory: string;
   setCurrentDirectory: (dir: string) => void;
@@ -12,9 +14,11 @@ export type CommandContext = {
   navigate: (path: string) => void;
   theme: string;
   setTheme: (theme: string) => void;
+  terminalPosition: TerminalPosition;
+  setTerminalPosition: (position: TerminalPosition) => void;
 };
 
-export type CommandCategory = "info" | "navigation" | "fun" | "games" | "system";
+export type CommandCategory = "info" | "navigation" | "preferences" | "fun" | "games" | "system";
 
 export type Command = {
   name: string;
@@ -29,6 +33,7 @@ export type Command = {
 export const commandCategories: Record<CommandCategory, string> = {
   info: "Information",
   navigation: "Navigation",
+  preferences: "Preferences",
   fun: "Fun",
   games: "Games",
   system: "System",
@@ -45,6 +50,7 @@ export function getCommandsByCategory(): Record<CommandCategory, Command[]> {
   const categorized: Record<CommandCategory, Command[]> = {
     info: [],
     navigation: [],
+    preferences: [],
     fun: [],
     games: [],
     system: [],
