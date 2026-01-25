@@ -17,9 +17,9 @@
   --error: #f87171;
   --success: #4ade80;
   --warning: #fbbf24;
-  /* Game colors (Wordle) */
+  /* Game colors (Wordle) - consistent across themes for clarity */
   --game-correct: #22c55e;
-  --game-present: #eab308;
+  --game-present: #f59e0b;
   --game-absent: #52525b;
 }
 
@@ -39,10 +39,10 @@
   --error: #ff6b6b;
   --success: #66ff66;
   --warning: #ffff66;
-  /* Game colors */
-  --game-correct: #33ff33;
-  --game-present: #ccff33;
-  --game-absent: #1a3a1a;
+  /* Game colors - consistent for clarity */
+  --game-correct: #22c55e;
+  --game-present: #f59e0b;
+  --game-absent: #52525b;
 }
 
 /* Amber theme */
@@ -61,10 +61,10 @@
   --error: #ff6b4a;
   --success: #7fff00;
   --warning: #ffdd55;
-  /* Game colors */
-  --game-correct: #ffcc00;
-  --game-present: #cc8800;
-  --game-absent: #3d2800;
+  /* Game colors - consistent for clarity */
+  --game-correct: #22c55e;
+  --game-present: #f59e0b;
+  --game-absent: #52525b;
 }
 
 /* Pink theme */
@@ -83,10 +83,10 @@
   --error: #ff4d6d;
   --success: #6bff8a;
   --warning: #ffcc66;
-  /* Game colors */
-  --game-correct: #ff66b2;
-  --game-present: #cc66ff;
-  --game-absent: #3d0020;
+  /* Game colors - consistent for clarity */
+  --game-correct: #22c55e;
+  --game-present: #f59e0b;
+  --game-absent: #52525b;
 }
 
 /* Light theme */
@@ -105,9 +105,9 @@
   --error: #dc2626;
   --success: #16a34a;
   --warning: #ca8a04;
-  /* Game colors */
+  /* Game colors - consistent for clarity */
   --game-correct: #22c55e;
-  --game-present: #eab308;
+  --game-present: #f59e0b;
   --game-absent: #71717a;
 }
 

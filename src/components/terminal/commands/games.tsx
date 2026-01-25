@@ -57,9 +57,9 @@ const LetterBox = ({
   const baseClasses = "w-8 h-8 flex items-center justify-center font-bold uppercase text-sm";
 
   const stateClasses: Record<LetterState, string> = {
-    correct: "bg-game-correct text-background",
-    present: "bg-game-present text-background",
-    absent: "bg-game-absent text-foreground",
+    correct: "bg-game-correct text-white",
+    present: "bg-game-present text-white",
+    absent: "bg-game-absent text-white",
     empty: "border border-foreground/30",
     current: "border border-foreground",
   };
