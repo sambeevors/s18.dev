@@ -62,7 +62,7 @@ export function Providers({ children }: ProvidersProps) {
       )}
 
       {/* Main content area - scrollable */}
-      <div className="min-w-[450px] flex-1 overflow-auto">{children}</div>
+      <div className="flex-1 overflow-auto xl:min-w-[450px]">{children}</div>
 
       {/* Terminal on right (default) */}
       {terminalPosition === "right" && (
