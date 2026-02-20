@@ -16,7 +16,7 @@ s18.dev is Sam Beevors' personal portfolio website. It features a terminal-inspi
 - **State Management**: Jotai (atoms)
 - **Animations**: Framer Motion
 - **UI Components**: shadcn/ui
-- **Images**: Cloudinary (next-cloudinary)
+- **Images**: Local (Next.js Image)
 - **Font**: PT Mono (monospace throughout)
 
 ## Project Structure

@@ -2,7 +2,7 @@
 
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { X } from "lucide-react";
-import { CldImage } from "next-cloudinary";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -186,11 +186,11 @@ export function DesktopTerminal({
       {/* Logo background - shown until first command */}
       {!hasCommands && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-12">
-          <CldImage
+          <Image
             alt="s18 logo"
-            src="img/s18-logo-large"
-            width={400}
-            height={225}
+            src="/img/s18-logo-large.png"
+            width={876}
+            height={696}
             className="themed-logo h-auto max-h-[min(225px,20vmin)] w-full max-w-[min(400px,30vmin)]"
             priority
           />
