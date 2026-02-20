@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { CldImage } from "next-cloudinary";
+import Image from "next/image";
 import Link from "next/link";
 import { TypeAnimation } from "react-type-animation";
 
@@ -15,11 +15,11 @@ export default function Home() {
           transition={{ duration: 0.3 }}
           className="flex min-h-0 flex-1 flex-col"
         >
-          <CldImage
+          <Image
             alt="s18 logo"
-            src="img/s18-logo-large"
-            width={1920}
-            height={1080}
+            src="/img/s18-logo-large.png"
+            width={876}
+            height={696}
             className="themed-logo mb-6 min-h-0 w-full md:max-w-[400px] flex-1 object-contain object-left xl:hidden"
             priority
           />
