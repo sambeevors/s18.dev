@@ -18,9 +18,9 @@ const WORDS = [
   "dream", "flame", "grape", "honey", "joker", "light", "magic", "noble",
 ];
 
-type LetterState = "correct" | "present" | "absent" | "empty" | "current";
+export type LetterState = "correct" | "present" | "absent" | "empty" | "current";
 
-const getLetterStates = (guess: string, target: string): LetterState[] => {
+export const getLetterStates = (guess: string, target: string): LetterState[] => {
   const states: LetterState[] = Array(5).fill("absent");
   const targetLetters = target.split("");
   const guessLetters = guess.split("");
