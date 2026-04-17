@@ -10,7 +10,9 @@ export type HistoryEntry = {
 };
 
 export type TerminalPosition = "left" | "right";
-export type Theme = "default" | "crt" | "amber" | "pink" | "light";
+
+export const THEMES = ["default", "crt", "amber", "pink", "light"] as const;
+export type Theme = (typeof THEMES)[number];
 
 export const terminalOpenAtom = atom(false);
 export const terminalHistoryAtom = atom<HistoryEntry[]>([]);
