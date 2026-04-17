@@ -10,7 +10,9 @@ export type HistoryEntry = {
 };
 
 export type TerminalPosition = "left" | "right";
-export type Theme = "default" | "crt" | "amber" | "pink" | "light";
+
+export const THEMES = ["default", "crt", "amber", "pink", "light"] as const;
+export type Theme = (typeof THEMES)[number];
 
 export const terminalOpenAtom = atom(false);
 export const terminalHistoryAtom = atom<HistoryEntry[]>([]);
@@ -24,7 +26,8 @@ export const terminalPositionAtom = atomWithStorage<TerminalPosition>(
   "s18-terminal-position",
   "right",
 );
+export const DEFAULT_TERMINAL_WIDTH = 480;
 export const terminalWidthAtom = atomWithStorage<number>(
   "s18-terminal-width",
-  480,
+  DEFAULT_TERMINAL_WIDTH,
 );

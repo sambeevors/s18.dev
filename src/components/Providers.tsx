@@ -5,17 +5,15 @@ import { useCallback, useEffect } from "react";
 import { EasterEggs } from "./EasterEggs";
 import { DesktopTerminal, MobileTerminal } from "./terminal/Terminal";
 import {
+  THEMES,
   themeAtom,
   terminalPositionAtom,
   terminalWidthAtom,
-  type Theme,
 } from "./terminal/atoms";
 
 type ProvidersProps = {
   children: React.ReactNode;
 };
-
-const validThemes = ["default", "crt", "amber", "pink", "light"] as const;
 
 export function Providers({ children }: ProvidersProps) {
   const [theme, setThemeAtom] = useAtom(themeAtom);
@@ -25,8 +23,8 @@ export function Providers({ children }: ProvidersProps) {
   // Wrapper to match expected signature and validate theme
   const setTheme = useCallback(
     (newTheme: string) => {
-      if (validThemes.includes(newTheme as Theme)) {
-        setThemeAtom(newTheme as Theme);
+      if ((THEMES as readonly string[]).includes(newTheme)) {
+        setThemeAtom(newTheme as (typeof THEMES)[number]);
       }
     },
     [setThemeAtom],

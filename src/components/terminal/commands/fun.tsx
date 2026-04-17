@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAtomValue } from "jotai";
 import type { Command, CommandContext } from "./index";
-import { commandHistoryAtom } from "../atoms";
+import { commandHistoryAtom, THEMES } from "../atoms";
 
 const ASCII_LOGO = `
      _  ___        _
@@ -143,7 +143,6 @@ export const funCommands: Record<string, Command> = {
     examples: ["theme crt", "theme amber", "theme pink", "theme light", "theme default"],
     execute: (args: string[], context: CommandContext) => {
       const themeName = args[0]?.toLowerCase();
-      const themes = ["default", "crt", "amber", "pink", "light"];
 
       if (!themeName) {
         return (
@@ -153,11 +152,11 @@ export const funCommands: Record<string, Command> = {
             </div>
             <div>
               Available themes:{" "}
-              {themes.map((t, i) => (
+              {THEMES.map((t, i) => (
                 <span key={t}>
                   <span className={t === context.theme ? "text-code-yellow" : "text-foreground"}>{t}</span>
                   {t === context.theme && <span className="text-muted-foreground"> (current)</span>}
-                  {i < themes.length - 1 && ", "}
+                  {i < THEMES.length - 1 && ", "}
                 </span>
               ))}
             </div>
@@ -165,10 +164,10 @@ export const funCommands: Record<string, Command> = {
         );
       }
 
-      if (!themes.includes(themeName)) {
+      if (!(THEMES as readonly string[]).includes(themeName)) {
         return (
           <span className="text-error">
-            Unknown theme: {themeName}. Available: {themes.join(", ")}
+            Unknown theme: {themeName}. Available: {THEMES.join(", ")}
           </span>
         );
       }

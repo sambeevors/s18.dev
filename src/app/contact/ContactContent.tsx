@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { Github, Linkedin } from "lucide-react";
+import { usePageAnimation } from "@/hooks/usePageAnimation";
 
 const links = [
   {
@@ -17,29 +18,12 @@ const links = [
 ];
 
 export default function ContactContent() {
-  const prefersReducedMotion = useReducedMotion();
-
-  const motionProps = prefersReducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 20 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.3 },
-      };
-
-  const cardMotionProps = (index: number) =>
-    prefersReducedMotion
-      ? {}
-      : {
-          initial: { opacity: 0, scale: 0.9 },
-          animate: { opacity: 1, scale: 1 },
-          transition: { duration: 0.3, delay: index * 0.1 },
-        };
+  const { pageMotionProps, cardMotionProps } = usePageAnimation();
 
   return (
     <div className="relative">
       <div className="relative mx-auto flex min-h-screen-no-nav w-full flex-col p-6">
-        <motion.div {...motionProps} className="flex flex-col space-y-8">
+        <motion.div {...pageMotionProps} className="flex flex-col space-y-8">
           {/* Header */}
           <div>
             <h1 className="text-title lowercase">
