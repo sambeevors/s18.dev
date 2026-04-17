@@ -297,20 +297,3 @@ export function MobileTerminal({
     </>
   );
 }
-
-// Combined export for backward compatibility
-export function Terminal({
-  theme,
-  setTheme,
-  position,
-  setPosition,
-}: TerminalProps) {
-  return (
-    <MobileTerminal
-      theme={theme}
-      setTheme={setTheme}
-      position={position}
-      setPosition={setPosition}
-    />
-  );
-}
