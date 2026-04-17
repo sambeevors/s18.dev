@@ -14,11 +14,11 @@ const pageAliases: Record<string, string> = {
   "..": "/",
 };
 
-const getAvailablePages = (): string[] => {
+export const getAvailablePages = (): string[] => {
   return Object.values(pages).map(p => p.toLowerCase());
 };
 
-const getSimilarPages = (target: string): string[] => {
+export const getSimilarPages = (target: string): string[] => {
   const available = getAvailablePages();
   return available.filter(page =>
     page.startsWith(target.slice(0, 2)) ||
