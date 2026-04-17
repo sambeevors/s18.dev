@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useVisualViewport } from "@/hooks/useVisualViewport";
 import {
   currentDirectoryAtom,
+  DEFAULT_TERMINAL_WIDTH,
   terminalHistoryAtom,
   terminalOpenAtom,
   type TerminalPosition,
@@ -89,7 +90,6 @@ function TerminalHeader({
 
 const MIN_TERMINAL_WIDTH = 320;
 const MIN_CONTENT_WIDTH = 450;
-const DEFAULT_WIDTH = 480;
 
 // Desktop terminal - always visible on XL screens
 export function DesktopTerminal({
@@ -118,7 +118,7 @@ export function DesktopTerminal({
   }, []);
 
   const handleDoubleClick = useCallback(() => {
-    if (width === DEFAULT_WIDTH && previousWidth !== null) {
+    if (width === DEFAULT_TERMINAL_WIDTH && previousWidth !== null) {
       // Restore to previous width (clamped to valid range)
       const maxWidth = window.innerWidth - MIN_CONTENT_WIDTH;
       const restoredWidth = Math.max(MIN_TERMINAL_WIDTH, Math.min(maxWidth, previousWidth));
@@ -126,7 +126,7 @@ export function DesktopTerminal({
     } else {
       // Save current width and reset to default
       setPreviousWidth(width);
-      setWidth(DEFAULT_WIDTH);
+      setWidth(DEFAULT_TERMINAL_WIDTH);
     }
   }, [width, previousWidth, setWidth]);
 

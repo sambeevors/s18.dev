@@ -26,7 +26,8 @@ export const terminalPositionAtom = atomWithStorage<TerminalPosition>(
   "s18-terminal-position",
   "right",
 );
+export const DEFAULT_TERMINAL_WIDTH = 480;
 export const terminalWidthAtom = atomWithStorage<number>(
   "s18-terminal-width",
-  480,
+  DEFAULT_TERMINAL_WIDTH,
 );
